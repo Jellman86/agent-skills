@@ -12,7 +12,7 @@ Personal collection of reusable [Agent Skills](https://agentskills.io) for AI co
 
 ## Installation
 
-Run the idempotent installer to symlink every skill under `skills/` into `~/.agents/skills/` and into any detected local agent harness skill directories (`~/.claude/skills/`, `~/.codex/skills/`, and `~/.gemini/config/skills/`):
+Run the idempotent installer to symlink every skill under `skills/` into `~/.agents/skills/` and into any detected local agent harness skill directories (`~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/config/skills/`, and `~/.config/opencode/skills/`):
 
 ```bash
 ./install.sh

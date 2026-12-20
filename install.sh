@@ -13,9 +13,10 @@ Usage: install.sh [--dry-run] [--force] [-h|--help]
 
 Idempotently symlink all skills from ./skills/<name> into:
   - $HOME/.agents/skills/<name>
-  - $HOME/.claude/skills/<name>       (when $HOME/.claude exists)
-  - $HOME/.codex/skills/<name>        (when $HOME/.codex exists)
-  - $HOME/.gemini/config/skills/<name> (when $HOME/.gemini/config exists)
+  - $HOME/.claude/skills/<name>         (when $HOME/.claude exists)
+  - $HOME/.codex/skills/<name>          (when $HOME/.codex exists)
+  - $HOME/.gemini/config/skills/<name>  (when $HOME/.gemini/config exists)
+  - $HOME/.config/opencode/skills/<name> (when $HOME/.config/opencode exists)
 
 Options:
   --dry-run   Print planned actions without modifying the filesystem
@@ -108,6 +109,10 @@ fi
 
 if [[ -d "${HOME}/.gemini/config" ]]; then
   TARGET_DIRS+=("${HOME}/.gemini/config/skills")
+fi
+
+if [[ -d "${HOME}/.config/opencode" ]]; then
+  TARGET_DIRS+=("${HOME}/.config/opencode/skills")
 fi
 
 status=0
