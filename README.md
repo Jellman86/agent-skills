@@ -8,7 +8,9 @@ Personal collection of reusable [Agent Skills](https://agentskills.io) for AI co
 | --- | --- |
 | [`bitwarden-secrets`](skills/bitwarden-secrets/SKILL.md) | Mandatory vault sync, scoped folder lookups, structured item storage, and zero-leak hygiene when using the Bitwarden MCP server. |
 | [`dockhand-deployments`](skills/dockhand-deployments/SKILL.md) | Git-to-CI-to-Dockhand HTTP API deployment workflow for Docker Compose stacks, including read-only Docker CLI rules and secret-preserving stack env updates. |
+| [`github-issues`](skills/github-issues/SKILL.md) | Complete paginated upstream GitHub issue intake, triage, ambiguity questioning, and optional fix-all workflow backed by verified proof. |
 | [`openknowledge`](skills/openknowledge/SKILL.md) | Read-first, write-back, MCP tool routing, lint/audit, and zero-secret hygiene workflow for OpenKnowledge documentation and pointer docs. |
+| [`prove-fix`](skills/prove-fix/SKILL.md) | Root-cause reproduction before editing and fresh real-boundary before-and-after proof for bugfixes and issue resolutions. |
 
 ## Installation
 
