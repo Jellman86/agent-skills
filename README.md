@@ -50,10 +50,11 @@ python3 scripts/validate-skills.py
 
 The validator checks:
 
-- Valid `SKILL.md` YAML frontmatter (`name` matches directory name, single-line `description` up to 1024 characters with no XML tags, body under 500 lines).
+- Valid `SKILL.md` YAML frontmatter (`name` matches directory name with no leading, trailing, or consecutive hyphens; single-line `description` up to 1024 characters with no XML tags; body under 500 lines).
+- Every skill directory under `skills/` is indexed in `README.md`.
 - Privacy and security hygiene across the repository (no hardcoded user home paths, no private RFC1918/CGNAT IP addresses, no secret prefixes or private keys, no personal emails or private domain names).
 
-GitHub Actions runs both `scripts/validate-skills.py` and `gitleaks` on every push and pull request.
+Installing via `./install.sh` also enables `.githooks/pre-commit`, which runs `scripts/validate-skills.py` (and `shellcheck` when installed) before every commit. GitHub Actions runs `scripts/validate-skills.py`, `shellcheck`, and `gitleaks` on every push and pull request.
 
 ## License
 

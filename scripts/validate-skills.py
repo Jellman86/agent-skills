@@ -11,7 +11,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO_ROOT / "skills"
 
-SKILL_NAME_RE = re.compile(r"^[a-z0-9-]+$")
+SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 XML_TAG_RE = re.compile(r"<[A-Za-z/][^>]*>")
 UUID_RE = re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b", re.IGNORECASE)
 USERS_PATH_RE = re.compile(r"/Users/[A-Za-z0-9_.-]+")
@@ -127,7 +127,9 @@ def validate_skill_dir(skill_dir: Path) -> list[str]:
         if name != skill_dir.name:
             errors.append(f"{rel}: frontmatter name {name!r} does not match directory {skill_dir.name!r}")
         if not SKILL_NAME_RE.match(name) or len(name) > 64:
-            errors.append(f"{rel}: invalid skill name {name!r} (must match ^[a-z0-9-]+$ and <= 64 chars)")
+            errors.append(
+                f"{rel}: invalid skill name {name!r} (lowercase alphanumeric/single-hyphen segments, <= 64 chars)"
+            )
 
     description = meta.get("description", "")
     if not description:
@@ -225,6 +227,16 @@ def main() -> int:
 
     for skill_dir in skill_dirs:
         errors.extend(validate_skill_dir(skill_dir))
+
+    readme_path = REPO_ROOT / "README.md"
+    if not readme_path.is_file():
+        errors.append("README.md: missing repository README.md")
+    else:
+        readme_text = readme_path.read_text(encoding="utf-8")
+        for skill_dir in skill_dirs:
+            expected_link = f"skills/{skill_dir.name}/SKILL.md"
+            if expected_link not in readme_text:
+                errors.append(f"README.md: missing link to {expected_link}")
 
     for file_path in sorted(REPO_ROOT.rglob("*")):
         if not file_path.is_file():

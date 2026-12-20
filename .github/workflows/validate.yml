@@ -25,6 +25,9 @@ jobs:
       - name: Run skill and privacy validator
         run: python3 scripts/validate-skills.py
 
+      - name: Run shellcheck on shell scripts and hooks
+        run: shellcheck install.sh .githooks/* scripts/*.sh
+
   gitleaks:
     name: Secret Scan (Gitleaks)
     runs-on: ubuntu-latest

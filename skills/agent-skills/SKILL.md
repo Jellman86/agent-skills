@@ -16,7 +16,7 @@ Use this skill whenever adding, updating, reviewing, validating, or syncing cust
 ## Syncing Harnesses (Pull and Link)
 
 1. **Pull and link safely:** Run `./scripts/sync.sh` from the `agent-skills` checkout to fast-forward pull `origin/main` (skipped safely if uncommitted changes exist or off `main`) and run `./install.sh`.
-2. **Verify links and hooks:** `./install.sh` configures `git config core.hooksPath .githooks` (so `git pull`, `git checkout`, and `git commit` keep symlinks updated automatically), symlinks every `skills/<name>` into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/config/skills/`, and `~/.config/opencode/skills/` when present, and prunes stale symlinks whose targets in `skills/` were removed.
+2. **Verify links and hooks:** `./install.sh` configures `git config core.hooksPath .githooks` (so `pre-commit` runs `scripts/validate-skills.py` and `shellcheck` locally before committing, and `git pull`, `git checkout`, and `git commit` keep symlinks updated automatically), symlinks every `skills/<name>` into `~/.agents/skills/`, `~/.claude/skills/`, `~/.codex/skills/`, `~/.gemini/config/skills/`, and `~/.config/opencode/skills/` when present, and prunes stale symlinks whose targets in `skills/` were removed.
 3. **macOS background sync (optional):** On macOS, `./scripts/install-macos-sync.sh` installs a `launchd` LaunchAgent (`com.agent-skills.sync`) to run `scripts/sync.sh` at login and every 15 minutes (`--uninstall` removes it).
 
 ## Creating or Updating a Skill

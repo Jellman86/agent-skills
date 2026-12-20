@@ -82,7 +82,8 @@ link_skill() {
     run_cmd ln -sfn "$src" "$dest"
   elif [[ -e "$dest" ]]; then
     if $FORCE; then
-      local backup="${dest}.bak.$(date +%Y%m%d%H%M%S)"
+      local backup
+      backup="${dest}.bak.$(date +%Y%m%d%H%M%S)"
       echo "Backing up existing path: $dest -> $backup"
       run_cmd mv "$dest" "$backup"
       echo "Linking: $dest -> $src"

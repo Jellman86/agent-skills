@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+python3 "${REPO_ROOT}/scripts/validate-skills.py"
+
+if command -v shellcheck >/dev/null 2>&1; then
+  shellcheck "${REPO_ROOT}/install.sh" "${REPO_ROOT}/.githooks/"* "${REPO_ROOT}/scripts/"*.sh
+fi
