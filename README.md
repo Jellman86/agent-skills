@@ -6,6 +6,7 @@ Personal collection of reusable [Agent Skills](https://agentskills.io) for AI co
 
 | Skill | Description |
 | --- | --- |
+| [`agent-skills`](skills/agent-skills/SKILL.md) | Author, review against upstream docs, validate, and sync custom skills across local AI harnesses and OpenKnowledge. |
 | [`bitwarden-secrets`](skills/bitwarden-secrets/SKILL.md) | Mandatory vault sync, scoped folder lookups, structured item storage, and zero-leak hygiene when using the Bitwarden MCP server. |
 | [`dockhand-deployments`](skills/dockhand-deployments/SKILL.md) | Git-to-CI-to-Dockhand HTTP API deployment workflow for Docker Compose stacks, including read-only Docker CLI rules and secret-preserving stack env updates. |
 | [`github-issues`](skills/github-issues/SKILL.md) | Complete paginated upstream GitHub issue intake, triage, ambiguity questioning, and optional fix-all workflow backed by verified proof. |
