@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Only run on branch/tree checkouts (3rd arg = 1), not single-file checkouts.
+if [[ "${3:-1}" != "1" ]]; then
+  exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+if [[ -x "${REPO_ROOT}/install.sh" ]]; then
+  "${REPO_ROOT}/install.sh" >/dev/null
+fi

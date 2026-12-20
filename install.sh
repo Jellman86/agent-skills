@@ -97,6 +97,32 @@ link_skill() {
   fi
 }
 
+prune_stale_links() {
+  local dest_dir="$1"
+  [[ -d "$dest_dir" ]] || return 0
+
+  for entry in "${dest_dir}"/*; do
+    [[ -L "$entry" ]] || continue
+    local target
+    target="$(readlink "$entry")"
+    if [[ "$target" == "${SKILLS_SRC}/"* ]] && [[ ! -d "$target" ]]; then
+      echo "Pruning stale symlink: $entry -> $target"
+      run_cmd rm "$entry"
+    fi
+  done
+}
+
+configure_git_hooks() {
+  if [[ -d "${SCRIPT_DIR}/.git" ]] && [[ -d "${SCRIPT_DIR}/.githooks" ]]; then
+    local current_hooks
+    current_hooks="$(git -C "${SCRIPT_DIR}" config --get core.hooksPath || true)"
+    if [[ "$current_hooks" != ".githooks" ]]; then
+      echo "Configuring Git hooks path: .githooks"
+      run_cmd git -C "${SCRIPT_DIR}" config core.hooksPath .githooks
+    fi
+  fi
+}
+
 TARGET_DIRS=("${HOME}/.agents/skills")
 
 if [[ -d "${HOME}/.claude" ]]; then
@@ -114,6 +140,12 @@ fi
 if [[ -d "${HOME}/.config/opencode" ]]; then
   TARGET_DIRS+=("${HOME}/.config/opencode/skills")
 fi
+
+configure_git_hooks
+
+for target_dir in "${TARGET_DIRS[@]}"; do
+  prune_stale_links "$target_dir"
+done
 
 status=0
 for skill_dir in "${SKILLS_SRC}"/*; do

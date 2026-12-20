@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+if [[ -x "${REPO_ROOT}/install.sh" ]]; then
+  "${REPO_ROOT}/install.sh" >/dev/null
+fi

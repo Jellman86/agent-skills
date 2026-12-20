@@ -1,6 +1,6 @@
 # Agent Skills
 
-Personal collection of reusable [Agent Skills](https://agentskills.io) for AI coding and operations agents (Claude Code, Codex, Gemini CLI, and Antigravity).
+Personal collection of reusable [Agent Skills](https://agentskills.io) for AI coding and operations agents (Claude Code, Codex, Gemini CLI, Antigravity, and OpenCode).
 
 ## Included Skills
 
@@ -31,6 +31,13 @@ Replace existing non-symlink directories at target locations if migrating from m
 ```bash
 ./install.sh --force
 ```
+
+## Keeping Harnesses Synced
+
+- **Edits to existing skills:** Because every harness links directly to `skills/<name>`, edits in this checkout take effect across all harnesses immediately without re-running `./install.sh`.
+- **New or removed skills via Git:** `./install.sh` configures `git config core.hooksPath .githooks`, so `git pull`, `git checkout`, and `git commit` automatically link new skills and prune removed repo symlinks (without touching third-party skills).
+- **Manual safe sync:** Run `./scripts/sync.sh` to fast-forward pull `origin/main` (only when on a clean `main` checkout) and re-run `./install.sh`.
+- **Automatic background sync on macOS:** Run `./scripts/install-macos-sync.sh` to install a per-user `launchd` LaunchAgent (`com.agent-skills.sync`) that runs `scripts/sync.sh` at login and every 15 minutes, so new skills pushed from another machine or worktree are pulled and linked automatically (use `--uninstall` to remove it).
 
 ## Validation
 
