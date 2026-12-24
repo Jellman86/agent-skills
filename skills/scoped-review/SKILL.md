@@ -23,7 +23,7 @@ For narrow, single-bug tasks, skip this workflow and go straight to `prove-fix`.
 
 ## 2. Investigate One Slice at a Time (Subagent Per Slice)
 
-1. **Delegate narrowly:** Spawn one focused subagent per slice using the harness's delegation tool (`Agent`, `spawn_agent`, `invoke_subagent`, or `delegate_task`). If subagents are unavailable or slices share runtime state, work through the slices **sequentially**, finishing one slice's notes before starting the next.
+1. **Delegate narrowly:** Spawn one focused subagent per slice using the harness's delegation tool (follow `agent-delegation` for primitive selection, zero-history briefs, and avoiding model overfitting). If subagents are unavailable or slices share runtime state, work through the slices **sequentially**, finishing one slice's notes before starting the next.
 2. **Default to read-only investigation:** Gather verified findings before making sweeping edits. When authorized to edit in parallel across slices, enforce strictly disjoint file ownership or isolated git worktrees so subagents never overwrite each other.
 3. **Require a sharp brief for every subagent:**
    - **Exact scope:** the specific directories, files, routes, screens, or discipline owned, plus what is explicitly out of scope.
