@@ -13,6 +13,7 @@ Personal collection of reusable [Agent Skills](https://agentskills.io) for AI co
 | [`human-writing`](skills/human-writing/SKILL.md) | Direct, natural, human-centric writing and editing style free of AI clichés, em dashes, filler, and formulaic formatting. |
 | [`openknowledge`](skills/openknowledge/SKILL.md) | Read-first, write-back, MCP tool routing, lint/audit, and zero-secret hygiene workflow for OpenKnowledge documentation and pointer docs. |
 | [`prove-fix`](skills/prove-fix/SKILL.md) | Root-cause reproduction before editing and fresh real-boundary before-and-after proof for bugfixes and issue resolutions. |
+| [`scoped-review`](skills/scoped-review/SKILL.md) | Decompose broad UI, performance, game dev, or codebase audits into focused per-module subagent passes followed by an overarching synthesis. |
 
 ## Installation
 
